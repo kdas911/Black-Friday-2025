@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Black Friday 2025 — Campaign Teardown | Koushik Das</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface-2: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #f0efea;
+    --text-muted: #888;
+    --text-subtle: #555;
+    --accent: #4f8ef7;
+    --accent-dim: rgba(79,142,247,0.12);
+    --accent-border: rgba(79,142,247,0.3);
+    --green: #2fc98a;
+    --green-dim: rgba(47,201,138,0.1);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.1);
+    --red: #f26450;
+    --purple: #9b7fe8;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 52px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--text-muted); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 13px; color: var(--text-muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  /* LAYOUT */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* HERO */
+  .hero {
+    padding: 120px 0 72px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-dim);
+    padding: 4px 12px; border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 17px; color: var(--text-muted); max-width: 520px;
+    line-height: 1.7; margin-bottom: 2rem;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+    font-family: var(--mono); font-size: 12px; color: var(--text-subtle);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-meta strong { color: var(--text-muted); }
+
+  /* SECTION */
+  .section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  .section:last-of-type { border-bottom: none; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px; color: var(--text-subtle);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .section-title {
+    font-size: 22px; font-weight: 500; margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .section-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 2rem; max-width: 560px; }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+  }
+  .kpi {
+    background: var(--surface);
+    padding: 1.25rem 1rem;
+    position: relative;
+  }
+  .kpi-label { font-family: var(--mono); font-size: 10px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .kpi-value { font-size: 26px; font-weight: 500; color: var(--text); letter-spacing: -0.02em; line-height: 1; margin-bottom: 6px; }
+  .kpi-delta { font-size: 11px; color: var(--green); font-family: var(--mono); }
+
+  /* COMPARE */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 2rem; }
+  .compare-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem; text-align: center;
+  }
+  .compare-card.active { border-color: var(--accent-border); background: var(--accent-dim); }
+  .compare-period { font-family: var(--mono); font-size: 10px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .compare-num { font-size: 36px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-bottom: 6px; }
+  .compare-card:not(.active) .compare-num { color: var(--text-muted); }
+  .compare-card.active .compare-num { color: var(--accent); }
+  .compare-dates { font-size: 12px; color: var(--text-subtle); margin-bottom: 6px; }
+  .compare-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; color: var(--green);
+    background: var(--green-dim); border-radius: 4px;
+    padding: 3px 10px; margin-top: 8px;
+  }
+
+  /* CHARTS */
+  .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 2rem; }
+  .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+  .chart-box-title { font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-bottom: 1rem; }
+  .chart-container { position: relative; width: 100%; height: 200px; }
+
+  /* FUNNEL */
+  .funnel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
+  .funnel-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+    border-top: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .funnel-card:hover { border-color: var(--border-strong); }
+  .funnel-card.f1 { border-top-color: var(--accent); }
+  .funnel-card.f2 { border-top-color: var(--green); }
+  .funnel-card.f3 { border-top-color: var(--amber); }
+  .funnel-stage { font-family: var(--mono); font-size: 10px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .funnel-name { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .funnel-spend { font-family: var(--mono); font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .funnel-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* INSIGHTS */
+  .insights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .insight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+  }
+  .insight-num { font-family: var(--mono); font-size: 11px; color: var(--text-subtle); margin-bottom: 10px; }
+  .insight-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .insight-body { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+  .insight-card.highlight { border-color: var(--amber-dim); background: var(--amber-dim); }
+  .insight-card.highlight .insight-title { color: var(--amber); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 0;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-left { }
+  .footer-name { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+  .footer-role { font-size: 13px; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 1rem; }
+  .footer-links a {
+    font-family: var(--mono); font-size: 12px; color: var(--text-subtle);
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 6px 14px; transition: all 0.15s;
+  }
+  .footer-links a:hover { color: var(--text); border-color: var(--border-strong); text-decoration: none; }
+
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    .charts-row, .funnel-grid, .insights-grid, .compare-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero { padding: 90px 0 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">kdas911 / black-friday-2025</span>
+  <div class="nav-links">
+    <a href="#results">Results</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#decisions">Decisions</a>
+    <a href="https://linkedin.com/in/kdas911" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">Campaign Teardown · Black Friday 2025</div>
+    <h1 class="hero-title">How I tripled revenue in<br><span>6 days</span> with Google Ads</h1>
+    <p class="hero-sub">A full-funnel case study — from campaign architecture to spend allocation — that took Campus Sutra from ₹11.47L to ₹36.81L in a single sale window.</p>
+    <div class="hero-meta">
+      <span><strong>Brand</strong> Campus Sutra</span>
+      <span><strong>Platform</strong> Google Ads</span>
+      <span><strong>Budget</strong> ₹4.63L</span>
+      <span><strong>Period</strong> Nov 27 – Dec 2, 2025</span>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section" id="results">
+    <div class="section-label">01 · Results</div>
+    <h2 class="section-title">The numbers</h2>
+    <p class="section-desc">All figures are from the 6-day Black Friday campaign window vs the 6 days prior.</p>
+
+    <div class="kpi-grid reveal">
+      <div class="kpi">
+        <div class="kpi-label">Revenue</div>
+        <div class="kpi-value">₹36.81L</div>
+        <div class="kpi-delta">↑ from ₹11.47L</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Growth</div>
+        <div class="kpi-value">3.21×</div>
+        <div class="kpi-delta">+221% week-on-week</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">ROAS</div>
+        <div class="kpi-value">7.95×</div>
+        <div class="kpi-delta">₹7.95 per ₹1 spent</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total spend</div>
+        <div class="kpi-value">₹4.63L</div>
+        <div class="kpi-delta">Across 5 campaign types</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CTR</div>
+        <div class="kpi-value">2.65%</div>
+        <div class="kpi-delta">All campaigns combined</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CVR</div>
+        <div class="kpi-value">1.17%</div>
+        <div class="kpi-delta">Landing → purchase</div>
+      </div>
+    </div>
+
+    <div class="compare-grid reveal">
+      <div class="compare-card">
+        <div class="compare-period">Previous 6 days</div>
+        <div class="compare-num">₹11.47L</div>
+        <div class="compare-dates">Nov 21–26, 2025</div>
+        <div class="compare-dates">No campaign running</div>
+      </div>
+      <div class="compare-card active">
+        <div class="compare-period">Black Friday week</div>
+        <div class="compare-num">₹36.81L</div>
+        <div class="compare-dates">Nov 27 – Dec 2, 2025</div>
+        <div class="compare-badge">↑ 3.21× · +221% WoW</div>
+      </div>
+    </div>
+
+    <div class="charts-row reveal">
+      <div class="chart-box">
+        <div class="chart-box-title">Revenue comparison (₹L)</div>
+        <div class="chart-container">
+          <canvas id="revenueChart" role="img" aria-label="Bar chart: previous 6 days ₹11.47L vs Black Friday ₹36.81L">Previous 6 days ₹11.47L, Black Friday ₹36.81L.</canvas>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-box-title">Spend by campaign type (₹L)</div>
+        <div class="chart-container">
+          <canvas id="spendChart" role="img" aria-label="Horizontal bar chart of spend by campaign: Search ₹1.35L, PMax ₹1.29L, Demand Gen ₹0.76L, Shopping ₹0.73L, YouTube ₹0.60L">Search ₹1.35L, PMax ₹1.29L, Demand Gen ₹0.76L, Shopping ₹0.73L, YouTube ₹0.60L.</canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="section" id="architecture">
+    <div class="section-label">02 · Architecture</div>
+    <h2 class="section-title">Full-funnel campaign structure</h2>
+    <p class="section-desc">Built from scratch — 6 campaigns across 5 types, each assigned a distinct role in the funnel with audience exclusions to prevent overlap.</p>
+
+    <div class="funnel-grid reveal">
+      <div class="funnel-card f1">
+        <div class="funnel-stage">Awareness</div>
+        <div class="funnel-name">YouTube + Demand Gen</div>
+        <div class="funnel-spend">₹1.36L combined · 29% of budget</div>
+        <div class="funnel-desc">Ran 6 days pre-sale to build intent pools. Targeted cold audiences with video and discovery ads so retargeting had warm audiences by day one.</div>
+      </div>
+      <div class="funnel-card f2">
+        <div class="funnel-stage">Consideration</div>
+        <div class="funnel-name">Search + Shopping</div>
+        <div class="funnel-spend">₹2.08L combined · 45% of budget</div>
+        <div class="funnel-desc">Captured high-intent queries during the sale window. Tightly structured keyword groups built through search term analysis, competitor research, and intent clustering.</div>
+      </div>
+      <div class="funnel-card f3">
+        <div class="funnel-stage">Conversion</div>
+        <div class="funnel-name">PMax × 2</div>
+        <div class="funnel-spend">₹1.29L · 28% of budget</div>
+        <div class="funnel-desc">Split into two campaigns — one for new user acquisition, one for retargeting — giving the algorithm cleaner signals and preventing goal conflict.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECISIONS -->
+  <section class="section" id="decisions">
+    <div class="section-label">03 · Decisions</div>
+    <h2 class="section-title">What drove the result</h2>
+    <p class="section-desc">Four strategic choices that made the difference — and one honest reflection on what I'd do differently.</p>
+
+    <div class="insights-grid reveal">
+      <div class="insight-card">
+        <div class="insight-num">01</div>
+        <div class="insight-title">Audience exclusions across all campaigns</div>
+        <div class="insight-body">Applied exclusions at every funnel stage to prevent the same user from being targeted by awareness, consideration, and conversion campaigns simultaneously — eliminating wasted spend and signal conflict.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-num">02</div>
+        <div class="insight-title">Dual PMax with clean goal separation</div>
+        <div class="insight-body">Rather than running one PMax, split into two with separate asset groups and audience signals — one optimising for new users, one for retargeting. This gave the algorithm clarity instead of competing objectives.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-num">03</div>
+        <div class="insight-title">Pre-sale warm-up window</div>
+        <div class="insight-body">YouTube and Demand Gen campaigns went live 6 days before the sale opened. By the time Black Friday arrived, retargeting audiences were already populated with warm, high-intent users — making conversion campaigns far more efficient.</div>
+      </div>
+      <div class="insight-card highlight">
+        <div class="insight-num">What I'd do differently</div>
+        <div class="insight-title">Start creative testing 2 weeks earlier</div>
+        <div class="insight-body">The best-performing creatives were only identified mid-campaign. With earlier A/B testing data, budget could have shifted to winning creatives from day one — likely pushing ROAS above 9×.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      <div class="footer-name">Koushik Das</div>
+      <div class="footer-role">Senior Executive – Performance Marketing · Campus Sutra</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/kdas911" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/kdas911" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:kdas911@gmail.com">Email</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Previous 6 days', 'Black Friday'],
+      datasets: [{ data: [11.47, 36.81], backgroundColor: ['#333', '#4f8ef7'], borderRadius: 4, barThickness: 44 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ₹' + ctx.parsed.y.toFixed(2) + 'L' } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#555', font: { size: 11 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#555', callback: v => '₹' + v + 'L' }, min: 0, max: 45 }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('spendChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Search', 'PMax', 'Demand Gen', 'Shopping', 'YouTube'],
+      datasets: [{ data: [1.35, 1.29, 0.76, 0.73, 0.60], backgroundColor: ['#4f8ef7','#2fc98a','#9b7fe8','#f5a623','#f26450'], borderRadius: 4, barThickness: 16 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ₹' + ctx.parsed.x.toFixed(2) + 'L' } } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#555', callback: v => '₹' + v + 'L' }, min: 0, max: 1.6 },
+        y: { grid: { display: false }, ticks: { color: '#555', font: { size: 11 } } }
+      }
+    }
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
